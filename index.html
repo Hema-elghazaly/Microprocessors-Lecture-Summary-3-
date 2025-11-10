@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Addressing Modes - Microprocessors</title>
+    <style>
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #e74c3c;
+        --success: #2ecc71;
+        --warning: #f39c12;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --gray: #95a5a6;
+        --purple: #9b59b6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--primary);
+        padding: 40px 0;
+        text-align: center;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(
+          to right,
+          var(--secondary),
+          var(--accent),
+          var(--purple)
+        );
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 800;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        font-size: 1.4rem;
+        opacity: 0.9;
+        max-width: 800px;
+        margin: 0 auto 20px;
+        color: var(--dark);
+      }
+
+      .lecture-info {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .info-badge {
+        background: linear-gradient(to right, var(--secondary), var(--primary));
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      @media (max-width: 1100px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .content-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .content-section:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        color: var(--primary);
+        border-bottom: 3px solid var(--secondary);
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+      }
+
+      h2 i {
+        margin-right: 10px;
+        color: var(--secondary);
+      }
+
+      h3 {
+        color: var(--primary);
+        margin: 20px 0 15px;
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+      }
+
+      h3 i {
+        margin-right: 8px;
+        color: var(--accent);
+      }
+
+      .summary-card {
+        background: white;
+        border-left: 4px solid var(--secondary);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .summary-card:hover {
+        background: #f0f8ff;
+        transform: translateX(5px);
+        border-left-color: var(--accent);
+      }
+
+      .summary-card h4 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .summary-card h4 i {
+        margin-right: 8px;
+        color: var(--accent);
+      }
+
+      .mode-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .mode-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-top: 4px solid var(--secondary);
+      }
+
+      .mode-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .mode-card h4 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .mode-card h4 i {
+        margin-right: 8px;
+        color: var(--secondary);
+      }
+
+      .mode-card.data-addressing {
+        border-top-color: var(--secondary);
+      }
+
+      .mode-card.program-addressing {
+        border-top-color: var(--accent);
+      }
+
+      .mode-card.stack-addressing {
+        border-top-color: var(--purple);
+      }
+
+      .code-example {
+        background: #2c3e50;
+        color: #ecf0f1;
+        padding: 15px;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        margin: 15px 0;
+        overflow-x: auto;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .register-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .register-table th,
+      .register-table td {
+        border: 1px solid #ddd;
+        padding: 12px 15px;
+        text-align: left;
+      }
+
+      .register-table th {
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .register-table tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      .register-table tr:hover {
+        background-color: #e9f7fe;
+      }
+
+      .quiz-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        margin-bottom: 40px;
+        backdrop-filter: blur(10px);
+      }
+
+      .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: #eee;
+        border-radius: 5px;
+        margin: 20px 0;
+        overflow: hidden;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .progress {
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          var(--secondary),
+          var(--accent),
+          var(--purple)
+        );
+        width: 0%;
+        transition: width 0.5s ease;
+        border-radius: 5px;
+      }
+
+      .question {
+        margin-bottom: 30px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .question:last-child {
+        border-bottom: none;
+      }
+
+      .question-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--secondary);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        text-align: center;
+        margin-right: 12px;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .question-text {
+        font-weight: 600;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        color: var(--dark);
+      }
+
+      .options {
+        margin-left: 52px;
+      }
+
+      .option {
+        margin-bottom: 12px;
+        padding: 14px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 2px solid transparent;
+        background: #f8f9fa;
+      }
+
+      .option:hover {
+        background: #e9ecef;
+        border-color: #d1e7ff;
+      }
+
+      .option.selected {
+        background: #d4edda;
+        border-color: var(--success);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(to right, var(--secondary), var(--primary));
+        color: white;
+        padding: 16px 32px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn i {
+        margin-right: 8px;
+      }
+
+      .btn-reset {
+        background: linear-gradient(to right, var(--gray), #7f8c8d);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(to right, var(--accent), #c0392b);
+      }
+
+      .results {
+        margin-top: 30px;
+        padding: 25px;
+        background: var(--light);
+        border-radius: 10px;
+        display: none;
+        animation: fadeIn 0.5s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .score {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .score-value {
+        color: var(--accent);
+        font-size: 2.5rem;
+      }
+
+      .correct-answer {
+        color: var(--success);
+        font-weight: bold;
+      }
+
+      .incorrect-answer {
+        color: var(--accent);
+        font-weight: bold;
+      }
+
+      .result-item {
+        margin-bottom: 15px;
+        padding: 12px;
+        border-radius: 6px;
+      }
+
+      .result-correct {
+        background: #d4edda;
+        border-left: 4px solid var(--success);
+      }
+
+      .result-incorrect {
+        background: #f8d7da;
+        border-left: 4px solid var(--accent);
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        margin-top: 40px;
+        color: white;
+        font-size: 0.9rem;
+        border-radius: 0 0 20px 20px;
+        background: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(10px);
+      }
+
+      .chip-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        margin-right: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .tabs {
+        display: flex;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #eee;
+      }
+
+      .tab {
+        padding: 12px 24px;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+        font-weight: 600;
+      }
+
+      .tab.active {
+        border-bottom-color: var(--secondary);
+        color: var(--secondary);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .instruction-example {
+        background: #f8f9fa;
+        border-left: 4px solid var(--secondary);
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .instruction-example h5 {
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-microchip"></i> Addressing Modes</h1>
+        <p class="subtitle">
+          Lecture 3: Data, Program, and Stack Memory Addressing Modes in
+          Microprocessors
+        </p>
+        <div class="lecture-info">
+          <div class="info-badge">
+            <i class="fas fa-user"></i> Eng \ Ebrahim elghazaly
+          </div>
+          <div class="info-badge">
+            <i class="fas fa-book"></i> MICROPROCESSORS AND INTERFACING SYSTEMS
+          </div>
+          <div class="info-badge">
+            <i class="fas fa-code"></i> COURSE CODE: CCE 2108
+          </div>
+        </div>
+      </header>
+
+      <div class="content-grid">
+        <section class="content-section">
+          <h2><i class="fas fa-cogs"></i> Data Addressing Modes</h2>
+
+          <div class="mode-grid">
+            <div class="mode-card data-addressing">
+              <h4><i class="fas fa-registered"></i> 1. Register Addressing</h4>
+              <p>
+                Data transfer between registers. Most common and efficient
+                addressing mode.
+              </p>
+              <div class="code-example">MOV AX, BX</div>
+              <p>Transfers contents of BX register to AX register.</p>
+            </div>
+
+            <div class="mode-card data-addressing">
+              <h4><i class="fas fa-bolt"></i> 2. Immediate Addressing</h4>
+              <p>Data is part of the instruction itself (constant data).</p>
+              <div class="code-example">MOV AL, 3AH</div>
+              <p>Moves hexadecimal value 3AH directly into AL register.</p>
+            </div>
+
+            <div class="mode-card data-addressing">
+              <h4>
+                <i class="fas fa-map-marker-alt"></i> 3. Direct Addressing
+              </h4>
+              <p>Memory location address is part of instruction.</p>
+              <div class="code-example">MOV AL, [1234H]</div>
+              <p>Moves data from memory location 1234H to AL register.</p>
+            </div>
+
+            <div class="mode-card data-addressing">
+              <h4><i class="fas fa-exchange-alt"></i> 4. Register Indirect</h4>
+              <p>Register holds the memory address of data.</p>
+              <div class="code-example">MOV AX, [BX]</div>
+              <p>BX contains offset address, data transferred to AX.</p>
+            </div>
+
+            <div class="mode-card data-addressing">
+              <h4><i class="fas fa-layer-group"></i> 5. Base-Plus-Index</h4>
+              <p>Base register + index register form memory address.</p>
+              <div class="code-example">MOV DX, [BX+DI]</div>
+              <p>Effective address = BX + DI, data transferred to DX.</p>
+            </div>
+
+            <div class="mode-card data-addressing">
+              <h4>
+                <i class="fas fa-ruler-combined"></i> 6. Register Relative
+              </h4>
+              <p>Register + displacement form memory address.</p>
+              <div class="code-example">MOV CL, [BX+4]</div>
+              <p>Effective address = BX + 4, data transferred to CL.</p>
+            </div>
+
+            <div class="mode-card data-addressing">
+              <h4><i class="fas fa-cube"></i> 7. Base Relative-Plus-Index</h4>
+              <p>Base + index + displacement form memory address.</p>
+              <div class="code-example">MOV ARRAY[BX+SI], DX</div>
+              <p>Complex addressing for array elements.</p>
+            </div>
+
+            <div class="mode-card data-addressing">
+              <h4><i class="fas fa-expand-arrows-alt"></i> 8. Scaled Index</h4>
+              <p>Available in 80386+, index register can be scaled.</p>
+              <div class="code-example">MOV [EBX+2*ESI], AX</div>
+              <p>ESI scaled by 2, added to EBX for effective address.</p>
+            </div>
+          </div>
+
+          <h3><i class="fas fa-laptop-code"></i> MOV Instruction Format</h3>
+          <div class="instruction-example">
+            <h5>MOV Destination, Source</h5>
+            <p>
+              The MOV instruction copies data from the source to the
+              destination. The source remains unchanged.
+            </p>
+            <div class="code-example">MOV AX, BX ; Copies BX to AX</div>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2><i class="fas fa-map"></i> Program & Stack Addressing</h2>
+
+          <div class="tabs">
+            <div class="tab active" data-tab="program">
+              Program Memory Addressing
+            </div>
+            <div class="tab" data-tab="stack">Stack Memory Addressing</div>
+          </div>
+
+          <div class="tab-content active" id="program-tab">
+            <h3>
+              <i class="fas fa-code-branch"></i> Program Memory Addressing Modes
+            </h3>
+
+            <div class="summary-card">
+              <h4>
+                <i class="fas fa-arrow-right"></i> Direct Program Addressing
+              </h4>
+              <p>
+                Address is part of instruction. Used in JMP and CALL
+                instructions.
+              </p>
+              <div class="code-example">
+                JMP 10000H ; Jump to address 10000H
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <h4>
+                <i class="fas fa-arrows-alt-h"></i> Relative Program Addressing
+              </h4>
+              <p>
+                Address relative to instruction pointer (IP). Uses displacement.
+              </p>
+              <div class="code-example">JMP 2 ; Skip next 2 bytes</div>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-indent"></i> Indirect Program Addressing</h4>
+              <p>Register or memory holds the target address.</p>
+              <div class="code-example">
+                JMP [BX] ; Jump to address stored at BX
+              </div>
+              <div class="code-example">JMP EAX ; Jump to address in EAX</div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="stack-tab">
+            <h3><i class="fas fa-layer-group"></i> Stack Memory Addressing</h3>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-database"></i> Stack Operation</h4>
+              <p>
+                LIFO (Last-In, First-Out) memory structure managed by SS:SP
+                registers.
+              </p>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-arrow-up"></i> PUSH Instruction</h4>
+              <p>Decrements SP and stores data on the stack.</p>
+              <div class="code-example">PUSH AX ; Store AX on stack</div>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-arrow-down"></i> POP Instruction</h4>
+              <p>Retrieves data from stack and increments SP.</p>
+              <div class="code-example">
+                POP CX ; Retrieve data from stack to CX
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-microchip"></i> Stack Registers</h4>
+              <p>
+                SS (Stack Segment) defines stack area, SP/ESP (Stack Pointer)
+                points to top of stack.
+              </p>
+            </div>
+          </div>
+
+          <h3><i class="fas fa-table"></i> Register Sizes Across Processors</h3>
+          <table class="register-table">
+            <tr>
+              <th>Processor</th>
+              <th>Register Size</th>
+              <th>Example Registers</th>
+            </tr>
+            <tr>
+              <td>8086/8088</td>
+              <td>16-bit</td>
+              <td>AX, BX, CX, DX, SI, DI, SP, BP</td>
+            </tr>
+            <tr>
+              <td>80286</td>
+              <td>16-bit</td>
+              <td>Same as 8086 with protected mode</td>
+            </tr>
+            <tr>
+              <td>80386/80486</td>
+              <td>32-bit</td>
+              <td>EAX, EBX, ECX, EDX, ESI, EDI, ESP, EBP</td>
+            </tr>
+            <tr>
+              <td>Pentium - Core2</td>
+              <td>32-bit/64-bit</td>
+              <td>RAX, RBX, RCX, RDX, RSI, RDI, RSP, RBP, R8-R15</td>
+            </tr>
+          </table>
+        </section>
+      </div>
+
+      <section class="quiz-section">
+        <div class="quiz-header">
+          <h2><i class="fas fa-question-circle"></i> Addressing Modes Quiz</h2>
+          <div>50 Questions</div>
+        </div>
+
+        <p>
+          Test your understanding of data, program, and stack memory addressing
+          modes in microprocessors.
+        </p>
+
+        <div class="progress-bar">
+          <div class="progress" id="quiz-progress"></div>
+        </div>
+
+        <div id="quiz-container">
+          <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="action-buttons">
+          <button id="submit-btn" class="btn">
+            <i class="fas fa-paper-plane"></i> Submit Answers
+          </button>
+          <button id="reset-btn" class="btn btn-reset">
+            <i class="fas fa-redo"></i> Reset Quiz
+          </button>
+        </div>
+
+        <div id="results" class="results">
+          <div class="score">
+            Your Score: <span id="score-value">0</span>/50
+          </div>
+          <div id="detailed-results"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>
+          Microprocessors and Interfacing Systems | Lecture 3: Addressing Modes
+        </p>
+        <p>Based on "The Intel Microprocessors" by Ebrahim elghazaly | Chapter 3</p>
+      </div>
+    </footer>
+
+    <script>
+      // Quiz questions and answers
+      const quizData = [
+        {
+          question: "Which addressing mode transfers data between registers?",
+          options: [
+            "Register addressing",
+            "Immediate addressing",
+            "Direct addressing",
+            "Register indirect addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In the instruction MOV AX, BX, what addressing mode is used?",
+          options: [
+            "Register addressing",
+            "Immediate addressing",
+            "Direct addressing",
+            "Base-plus-index addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which addressing mode includes the data as part of the instruction itself?",
+          options: [
+            "Immediate addressing",
+            "Register addressing",
+            "Direct addressing",
+            "Register indirect addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does the instruction MOV AL, 3AH accomplish?",
+          options: [
+            "Moves hexadecimal value 3AH to AL register",
+            "Moves data from memory location 3AH to AL",
+            "Moves AL register to memory location 3AH",
+            "Adds 3AH to AL register",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In direct addressing, how is the memory address specified?",
+          options: [
+            "As part of the instruction",
+            "In a register",
+            "As a combination of registers",
+            "Relative to the instruction pointer",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What is the effective address in MOV AL, [1234H] if DS=1000H?",
+          options: ["11234H", "1234H", "10000H", "11000H"],
+          correct: 0,
+        },
+        {
+          question:
+            "Which registers can be used for register indirect addressing in 8086?",
+          options: [
+            "BP, BX, DI, and SI",
+            "AX, BX, CX, and DX",
+            "CS, DS, ES, and SS",
+            "SP and BP only",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does the instruction MOV AX, [BX] do?",
+          options: [
+            "Transfers data from memory location addressed by BX to AX",
+            "Transfers data from AX to memory location addressed by BX",
+            "Adds BX to AX and stores in AX",
+            "Transfers BX to AX",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "When BP is used in register indirect addressing, which segment is used by default?",
+          options: [
+            "Stack segment",
+            "Data segment",
+            "Code segment",
+            "Extra segment",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which addressing mode is ideal for accessing array elements?",
+          options: [
+            "Base-plus-index addressing",
+            "Immediate addressing",
+            "Register addressing",
+            "Direct addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In MOV DX, [BX+DI], how is the effective address calculated?",
+          options: ["BX + DI", "BX only", "DI only", "BX * DI"],
+          correct: 0,
+        },
+        {
+          question:
+            "What is the Intel assembler syntax for base-plus-index addressing?",
+          options: ["[BX][DI]", "[BX+DI]", "[BX, DI]", "BX[DI]"],
+          correct: 0,
+        },
+        {
+          question:
+            "Which addressing mode uses a register plus a displacement?",
+          options: [
+            "Register relative addressing",
+            "Base-plus-index addressing",
+            "Register indirect addressing",
+            "Scaled index addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question: "In MOV CL, [BX+4], what does the '+4' represent?",
+          options: ["Displacement", "Index", "Scale factor", "Segment value"],
+          correct: 0,
+        },
+        {
+          question: "Which addressing mode uses base + index + displacement?",
+          options: [
+            "Base relative-plus-index addressing",
+            "Register relative addressing",
+            "Base-plus-index addressing",
+            "Scaled index addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which processors support scaled index addressing?",
+          options: [
+            "80386 and above",
+            "8086 and above",
+            "80286 and above",
+            "Pentium and above",
+          ],
+          correct: 0,
+        },
+        {
+          question: "In MOV [EBX+2*ESI], AX, what does '2*ESI' represent?",
+          options: [
+            "Scaled index",
+            "Displacement",
+            "Base address",
+            "Segment offset",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which of the following is NOT a data addressing mode?",
+          options: [
+            "Relative program addressing",
+            "Register addressing",
+            "Immediate addressing",
+            "Direct addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What is the default segment when BX is used in register indirect addressing?",
+          options: [
+            "Data segment",
+            "Code segment",
+            "Stack segment",
+            "Extra segment",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which instruction uses immediate addressing?",
+          options: [
+            "MOV CH, 3AH",
+            "MOV AX, [1234H]",
+            "MOV [BX], CL",
+            "MOV AX, BX",
+          ],
+          correct: 0,
+        },
+        {
+          question: "In 64-bit mode, what are the extended register names?",
+          options: [
+            "RAX, RBX, RCX, RDX, etc.",
+            "EAX, EBX, ECX, EDX, etc.",
+            "AX, BX, CX, DX, etc.",
+            "AH, AL, BH, BL, etc.",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What happens when you mix registers of different sizes in an instruction?",
+          options: [
+            "Assembly error occurs",
+            "The instruction executes normally",
+            "Only the lower bits are used",
+            "The microprocessor automatically converts sizes",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which program memory addressing mode stores the address with the opcode?",
+          options: [
+            "Direct program addressing",
+            "Relative program addressing",
+            "Indirect program addressing",
+            "Base program addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does the JMP 10000H instruction do?",
+          options: [
+            "Jumps to memory location 10000H",
+            "Jumps 10000H bytes forward",
+            "Jumps to the address in register 10000H",
+            "Jumps to segment 1000H, offset 0000H",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which instructions use direct program memory addressing?",
+          options: [
+            "JMP and CALL",
+            "MOV and ADD",
+            "PUSH and POP",
+            "INC and DEC",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In relative program addressing, what is the displacement relative to?",
+          options: [
+            "Instruction Pointer (IP)",
+            "Stack Pointer (SP)",
+            "Base Pointer (BP)",
+            "Code Segment (CS)",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does JMP [2] instruction do?",
+          options: [
+            "Skips over 2 bytes of memory",
+            "Jumps to memory location 2",
+            "Jumps 2 segments away",
+            "Jumps to address stored at location 2",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which addressing mode is used in JMP EAX?",
+          options: [
+            "Indirect program addressing",
+            "Direct program addressing",
+            "Relative program addressing",
+            "Register program addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is the difference between JMP EAX and JMP [EAX]?",
+          options: [
+            "JMP EAX jumps to address in EAX, JMP [EAX] jumps to address stored at memory location in EAX",
+            "JMP EAX is direct, JMP [EAX] is relative",
+            "JMP EAX uses code segment, JMP [EAX] uses data segment",
+            "There is no difference",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What type of memory is the stack?",
+          options: [
+            "LIFO (Last-In, First-Out)",
+            "FIFO (First-In, First-Out)",
+            "Random access",
+            "Sequential access",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which instructions are used with stack memory addressing?",
+          options: [
+            "PUSH and POP",
+            "MOV and ADD",
+            "JMP and CALL",
+            "INC and DEC",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What registers manage the stack?",
+          options: ["SS and SP/ESP", "CS and IP", "DS and SI", "ES and DI"],
+          correct: 0,
+        },
+        {
+          question: "When a word is pushed onto the stack, what happens to SP?",
+          options: [
+            "It is decremented by 2",
+            "It is incremented by 2",
+            "It remains unchanged",
+            "It is set to zero",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does PUSH AX do?",
+          options: [
+            "Stores AX on the stack",
+            "Retrieves AX from the stack",
+            "Adds AX to the stack pointer",
+            "Moves AX to the stack segment",
+          ],
+          correct: 0,
+        },
+        {
+          question: "When data is popped from the stack, what happens to SP?",
+          options: [
+            "It is incremented by 2",
+            "It is decremented by 2",
+            "It remains unchanged",
+            "It is set to the data value",
+          ],
+          correct: 0,
+        },
+        {
+          question: "In protected mode, what does the SS register contain?",
+          options: [
+            "A selector that accesses a descriptor",
+            "The base address of the stack segment",
+            "The offset address of the stack",
+            "The size of the stack",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which of the following is a valid stack operation?",
+          options: ["PUSH BX", "MOV [SP], AX", "ADD SS, AX", "JMP STACK"],
+          correct: 0,
+        },
+        {
+          question: "What is the purpose of the stack in microprocessors?",
+          options: [
+            "Store data temporarily and return addresses",
+            "Execute arithmetic operations",
+            "Manage input/output operations",
+            "Control interrupt processing",
+          ],
+          correct: 0,
+        },
+        {
+          question: "In 8086, what is the maximum size of a memory segment?",
+          options: ["64K bytes", "1M byte", "16K bytes", "4G bytes"],
+          correct: 0,
+        },
+        {
+          question: "Which addressing mode is used in MOV AX, [SI]?",
+          options: [
+            "Register indirect addressing",
+            "Direct addressing",
+            "Immediate addressing",
+            "Base-plus-index addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What is the main advantage of relative program addressing?",
+          options: [
+            "Position-independent code",
+            "Faster execution",
+            "Smaller instruction size",
+            "Direct memory access",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which segment register is used by default with the DI register?",
+          options: [
+            "Data segment",
+            "Extra segment",
+            "Stack segment",
+            "Code segment",
+          ],
+          correct: 0,
+        },
+        {
+          question: "In MOV AL, DATA, what is DATA?",
+          options: [
+            "A symbolic memory location",
+            "A register",
+            "An immediate value",
+            "A segment register",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What is the difference between direct addressing and displacement addressing?",
+          options: [
+            "Instruction size - 3 bytes vs 4 bytes",
+            "Direct uses registers, displacement uses memory",
+            "Direct is faster than displacement",
+            "There is no difference",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which addressing mode is used for tabular data located in memory?",
+          options: [
+            "Register indirect addressing",
+            "Immediate addressing",
+            "Register addressing",
+            "Direct addressing",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In base-plus-index addressing, what does the base register typically hold?",
+          options: [
+            "Beginning address of a memory array",
+            "The index value",
+            "The displacement",
+            "The segment address",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What does the index register hold in base-plus-index addressing?",
+          options: [
+            "Relative position in the array",
+            "Base address of the array",
+            "Segment address",
+            "Displacement value",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which of the following is a characteristic of immediate addressing?",
+          options: [
+            "Data follows the opcode in memory",
+            "Uses a register to hold the address",
+            "Address is part of the instruction",
+            "Uses a segment and offset",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is the primary use of the stack in procedure calls?",
+          options: [
+            "Storing return addresses",
+            "Holding temporary data",
+            "Passing parameters",
+            "All of the above",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Which addressing mode would you use to access a memory location whose address is known at assembly time?",
+          options: [
+            "Direct addressing",
+            "Register indirect addressing",
+            "Base-plus-index addressing",
+            "Immediate addressing",
+          ],
+          correct: 0,
+        },
+      ];
+
+      // Initialize the quiz
+      document.addEventListener("DOMContentLoaded", function () {
+        const quizContainer = document.getElementById("quiz-container");
+        const submitButton = document.getElementById("submit-btn");
+        const resetButton = document.getElementById("reset-btn");
+        const resultsContainer = document.getElementById("results");
+        const scoreValue = document.getElementById("score-value");
+        const detailedResults = document.getElementById("detailed-results");
+        const progressBar = document.getElementById("quiz-progress");
+        const tabs = document.querySelectorAll(".tab");
+
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        // Tab functionality
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            const tabId = this.getAttribute("data-tab");
+
+            // Remove active class from all tabs
+            tabs.forEach((t) => t.classList.remove("active"));
+
+            // Add active class to clicked tab
+            this.classList.add("active");
+
+            // Hide all tab contents
+            document.querySelectorAll(".tab-content").forEach((content) => {
+              content.classList.remove("active");
+            });
+
+            // Show selected tab content
+            document.getElementById(`${tabId}-tab`).classList.add("active");
+          });
+        });
+
+        // Create quiz questions
+        function renderQuiz() {
+          quizContainer.innerHTML = "";
+
+          quizData.forEach((questionData, index) => {
+            const questionElement = document.createElement("div");
+            questionElement.className = "question";
+
+            const questionText = document.createElement("div");
+            questionText.className = "question-text";
+            questionText.innerHTML = `<span class="question-number">${
+              index + 1
+            }</span> ${questionData.question}`;
+            questionElement.appendChild(questionText);
+
+            const optionsContainer = document.createElement("div");
+            optionsContainer.className = "options";
+
+            questionData.options.forEach((option, optionIndex) => {
+              const optionElement = document.createElement("div");
+              optionElement.className = "option";
+              if (userAnswers[index] === optionIndex) {
+                optionElement.classList.add("selected");
+              }
+              optionElement.textContent = option;
+              optionElement.dataset.optionIndex = optionIndex;
+              optionElement.addEventListener("click", function () {
+                // Remove selected class from all options in this question
+                const allOptions =
+                  this.parentElement.querySelectorAll(".option");
+                allOptions.forEach((opt) => opt.classList.remove("selected"));
+
+                // Add selected class to clicked option
+                this.classList.add("selected");
+
+                // Store the selected answer
+                userAnswers[index] = optionIndex;
+
+                // Update progress
+                updateProgress();
+              });
+
+              optionsContainer.appendChild(optionElement);
+            });
+
+            questionElement.appendChild(optionsContainer);
+            quizContainer.appendChild(questionElement);
+          });
+
+          updateProgress();
+        }
+
+        function updateProgress() {
+          const answered = userAnswers.filter(
+            (answer) => answer !== null
+          ).length;
+          const progress = (answered / quizData.length) * 100;
+          progressBar.style.width = `${progress}%`;
+        }
+
+        // Submit button event listener
+        submitButton.addEventListener("click", function () {
+          const unanswered = userAnswers.filter(
+            (answer) => answer === null
+          ).length;
+
+          if (unanswered > 0) {
+            if (
+              !confirm(
+                `You have ${unanswered} unanswered questions. Submit anyway?`
+              )
+            ) {
+              return;
+            }
+          }
+
+          let score = 0;
+          detailedResults.innerHTML = "";
+
+          quizData.forEach((questionData, index) => {
+            const resultElement = document.createElement("div");
+            resultElement.className = "result-item";
+
+            if (userAnswers[index] === questionData.correct) {
+              score++;
+              resultElement.classList.add("result-correct");
+              resultElement.innerHTML = `<span class="correct-answer">Q${
+                index + 1
+              }: Correct!</span>`;
+            } else {
+              resultElement.classList.add("result-incorrect");
+              resultElement.innerHTML = `<span class="incorrect-answer">Q${
+                index + 1
+              }: Incorrect. Correct answer: ${
+                questionData.options[questionData.correct]
+              }</span>`;
+            }
+
+            detailedResults.appendChild(resultElement);
+          });
+
+          scoreValue.textContent = score;
+          resultsContainer.style.display = "block";
+
+          // Scroll to results
+          resultsContainer.scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Reset button event listener
+        resetButton.addEventListener("click", function () {
+          userAnswers = new Array(quizData.length).fill(null);
+          renderQuiz();
+          resultsContainer.style.display = "none";
+        });
+
+        // Initial render
+        renderQuiz();
+      });
+    </script>
+  </body>
+</html>
